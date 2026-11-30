@@ -8732,8 +8732,8 @@ MonoBehaviour:
     portal2: {fileID: 2085794989}
   - portal1: {fileID: 2053049853}
     portal2: {fileID: 1104490552}
-  PortalNumberByRound: 000000000100000002000000
-  TimeBetweenSpawns: 5
+  PortalNumberByRound: 010000000200000003000000
+  TimeBetweenSpawns: 7
 --- !u!4 &1126810760
 Transform:
   m_ObjectHideFlags: 0
