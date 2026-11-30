@@ -215,6 +215,9 @@ public class PlayerController : MonoBehaviour
         AutoMove = false;
 
         IsDashing = false;
+
+        CurrentSpeed = 0;
+
         //player.ResetPlayer();
     }
     

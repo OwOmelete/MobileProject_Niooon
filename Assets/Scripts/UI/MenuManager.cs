@@ -88,7 +88,6 @@ public class MenuManager : MonoBehaviour
 
     public void MainToPrep()
     {
-        CustoMenu.SetActive(true);
         
         readycount = 0;
         PlayButton.SetActive(false);
@@ -104,8 +103,7 @@ public class MenuManager : MonoBehaviour
 
     public void PrepToGame()
     {
-
-        CustoMenu.SetActive(false);
+        
         
         CustoPlayer1.gameObject.SetActive(false);
         CustoPlayer2.gameObject.SetActive(false);
