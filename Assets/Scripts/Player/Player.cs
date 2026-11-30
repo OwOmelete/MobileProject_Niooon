@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -30,6 +31,9 @@ public class Player : MonoBehaviour
     [HideInInspector] public float maxDeceleration;
     [HideInInspector] public AnimationCurve decelerationCurve;
 
+    [HideInInspector] public Vector2 hitDirection;
+    [HideInInspector] public float hitSpeed;
+
     [HideInInspector] public bool canMove = true;
     private float maxHp;
     public float hp;
@@ -45,8 +49,12 @@ public class Player : MonoBehaviour
     [HideInInspector] public Vector3 startPos;
 
     [SerializeField] private WalkController walkController;
+    public Button button;
     
     public static Action<int> OnDeath;
+    
+    public bool IsController;
+    public Gamepad gamepad;
     
     public int ID;
     
@@ -80,6 +88,11 @@ public class Player : MonoBehaviour
     {
         GetWeaponStats(weaponData);
         startPos = transform.position;
+        if (Gamepad.all.Count >= ID)
+        {
+            IsController = true;
+            gamepad = Gamepad.all[ID - 1];
+        }
     }
 
     public void takeDamage(float n)
@@ -105,13 +118,11 @@ public class Player : MonoBehaviour
                 walkController.gameObject.SetActive(false);
                 OnDeath?.Invoke(ID);
                 gameObject.SetActive(false);
-                Debug.Log("Death");
             }
         }
     }
     IEnumerator damageAnim()
     {
-        isImmune = true;
         for (int i = 0; i < blinkNumberAnim; i++)
         {
             HitVisu.SetActive(true);
@@ -119,8 +130,6 @@ public class Player : MonoBehaviour
             HitVisu.SetActive(false);
             yield return new WaitForSeconds(0.2f);
         }
-
-        isImmune = false;
     }
 
     public void OnHorse()
@@ -138,7 +147,7 @@ public class Player : MonoBehaviour
                 walkController.gameObject.SetActive(true);
                 walkController.transform.position = transform.position;
                 walkController.enabled = true;
-                walkController.PlayerLaunched();
+                walkController.PlayerLaunched(hitDirection, hitSpeed);
 
                 break;
             }
@@ -148,6 +157,9 @@ public class Player : MonoBehaviour
                     
                 walkController.enabled = false;
                 walkController.gameObject.SetActive(false);
+
+                isImmune = false;
+                
                 break;
             }
         }

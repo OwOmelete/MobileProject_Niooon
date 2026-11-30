@@ -49,12 +49,13 @@ public class PlayerController : MonoBehaviour
 
     private bool IsDashCD;
     [SerializeField] private float dashCd;
-    private float lastTimeDash;
+    private float lastTimeDash = -1000;
 
     public float dashSpeed;
     public float dashLerpAmount;
     [Range(0,1)] private float lastButtonPress;
     public float dashRotationSpeed;
+
     
     
     bool c = false;
@@ -101,7 +102,7 @@ public class PlayerController : MonoBehaviour
 
     public void DashDetection()
     {
-        if (Time.time < lastButtonPress + TimeForDashInput && Time.time > lastTimeDash + dashCd)
+        if (Time.time < lastButtonPress + TimeForDashInput && Time.time > lastTimeDash + dashCd && player.CurrentState == Player.PlayerState.OnHorse)
         {
             lastTimeDash = Time.time;
             IsDashing = true;
@@ -120,10 +121,32 @@ public class PlayerController : MonoBehaviour
 
         walkController.stick = slidingStick;
         walkController.collisionMask = collisionMask;
+        
+        
     }
 
-    
-    
+    private void LateUpdate()
+    {
+        if (player.IsController)
+        {
+            if (player.gamepad.aButton.wasPressedThisFrame)
+            {
+                AutoMove = true;
+            }
+
+            if (player.gamepad.aButton.wasReleasedThisFrame)
+            {
+                AutoMove = false;
+            }
+
+            if (player.gamepad.xButton.wasPressedThisFrame)
+            {
+                DashDetection();
+            }
+        }
+    }
+
+
     private void FixedUpdate()
     {
         if (!player.canMove)
@@ -133,9 +156,15 @@ public class PlayerController : MonoBehaviour
 
         if (player.CurrentState == Player.PlayerState.OnHorse)
         {
+            
             StickInputs = slidingStick.Direction.normalized;
+
+            if (player.IsController)
+            {
+                StickInputs = player.gamepad.leftStick.value;
+            }
+
         }
-        
         
         
         maxSpeedPercent = CurrentSpeed / player.maxSpeed;

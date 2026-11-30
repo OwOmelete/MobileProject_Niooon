@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int RoundToWin;
     private int CurrentP1Score;
     private int CurrentP2Score;
-    private int CurrentRound;
+    public int CurrentRound = 0;
 
     public MenuManager menuManager;
     [SerializeField] private TMP_Text UIScore;
@@ -77,6 +77,18 @@ public class GameManager : MonoBehaviour
         currentState = newState;
     }
 
+    public void MainToPrep()
+    {
+        SwitchGameState(GameState.PreparingGame);
+        menuManager.MainToPrep();
+    }
+
+    public void PrepToGame()
+    {
+        SwitchGameState(GameState.InGame);
+        menuManager.PrepToGame();
+    }
+    
     public void MainToGame()
     {
         SwitchGameState(GameManager.GameState.InGame);
