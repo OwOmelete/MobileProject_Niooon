@@ -203,7 +203,6 @@ public class CustoMenuManager : MonoBehaviour
 
     public void LeftArrow()
     {
-        Debug.Log("left");
         switch (currentState)
         {
             case CustoState.Weapon:
@@ -224,7 +223,6 @@ public class CustoMenuManager : MonoBehaviour
     
     public void RightArrow()
     {
-        Debug.Log("right");
         switch (currentState)
         {
             case CustoState.Weapon:
@@ -251,6 +249,10 @@ public class CustoMenuManager : MonoBehaviour
         {
             case CustoState.Weapon:
                 
+                weaponGridLayout.gameObject.SetActive(true);
+                trailGridLayout.gameObject.SetActive(false);
+                colorGridLayout.gameObject.SetActive(false);
+                
                 WeaponAnimator.SetTrigger("T_ComingBack");
                 ColorAnimator.SetTrigger("T_OutMenu");
                 
@@ -267,6 +269,10 @@ public class CustoMenuManager : MonoBehaviour
                     ColorAnimator.SetTrigger("T_ComingBack");
                     TrailAnimator.SetTrigger("T_OutMenu");
                 }
+                
+                weaponGridLayout.gameObject.SetActive(false);
+                trailGridLayout.gameObject.SetActive(false);
+                colorGridLayout.gameObject.SetActive(true);
                 
                 break;
             case CustoState.Trail:
@@ -286,6 +292,10 @@ public class CustoMenuManager : MonoBehaviour
                     UnReady?.Invoke();
                     
                 }
+                
+                weaponGridLayout.gameObject.SetActive(false);
+                trailGridLayout.gameObject.SetActive(true);
+                colorGridLayout.gameObject.SetActive(false);
                 break;
             case CustoState.Ready:
                 
@@ -306,6 +316,9 @@ public class CustoMenuManager : MonoBehaviour
     public void ResetMenu()
     {
         WeaponAnimator.SetTrigger("T_OpeningMenu");
+        weaponGridLayout.gameObject.SetActive(true);
+        trailGridLayout.gameObject.SetActive(false);
+        colorGridLayout.gameObject.SetActive(false);
         ColorAnimator.ResetControllerState();
         WeaponAnimator.ResetControllerState();
         TrailAnimator.ResetControllerState();
