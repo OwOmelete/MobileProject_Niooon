@@ -8,21 +8,41 @@ public class CustoMenuManager : MonoBehaviour
     [SerializeField] private Animator ColorAnimator;
     [SerializeField] private Animator TrailAnimator;
     [SerializeField] private Animator ReadyAnimator;
-    [SerializeField] private GridLayoutGroup gridLayout;
+    [SerializeField] private GridLayoutGroup weaponGridLayout;
+    [SerializeField] private GridLayoutGroup trailGridLayout;
+    [SerializeField] private GridLayoutGroup colorGridLayout;
     [SerializeField] private float SelectedYSpacing = 83;
     [SerializeField] private float UnselectedYSpacing = 3;
 
-    [SerializeField] private CustoButton[] buttons;
+
+    [SerializeField] private GameObject weaponParent;
+    [SerializeField] private CustoButton[] weaponButtons;
+    [SerializeField] private GameObject trailParent;
+    [SerializeField] private CustoButton[] trailButtons;
+    [SerializeField] private GameObject colorParent;
+    [SerializeField] private CustoButton[] colorsButtons;
 
     public static event Action Ready;
     public static event Action UnReady;
 
     private bool isSelected;
-    private CustoButton currentSelect;
+    private CustoButton currentWeaponSelect;
+    private CustoButton currentTrailSelect;
+    private CustoButton currentColorSelect;
 
     private void OnEnable()
     {
-        foreach (CustoButton button in buttons)
+        foreach (CustoButton button in weaponButtons)
+        {
+            button.OnBtnEquip += btnEquiped;
+            button.OnBtnSelected += btnSelected;
+        }
+        foreach (CustoButton button in trailButtons)
+        {
+            button.OnBtnEquip += btnEquiped;
+            button.OnBtnSelected += btnSelected;
+        }
+        foreach (CustoButton button in colorsButtons)
         {
             button.OnBtnEquip += btnEquiped;
             button.OnBtnSelected += btnSelected;
@@ -31,7 +51,15 @@ public class CustoMenuManager : MonoBehaviour
 
     private void OnDisable()
     {
-        foreach (CustoButton button in buttons)
+        foreach (CustoButton button in weaponButtons)
+        {
+            button.OnBtnEquip -= btnEquiped;
+            button.OnBtnSelected -= btnSelected;
+        }foreach (CustoButton button in trailButtons)
+        {
+            button.OnBtnEquip -= btnEquiped;
+            button.OnBtnSelected -= btnSelected;
+        }foreach (CustoButton button in colorsButtons)
         {
             button.OnBtnEquip -= btnEquiped;
             button.OnBtnSelected -= btnSelected;
@@ -40,17 +68,110 @@ public class CustoMenuManager : MonoBehaviour
 
     private void btnEquiped(CustoButton btn)
     {
+        CustoButton currentSelect = GetCurrentSelect();
+        
         if (currentSelect!=null&& btn != currentSelect)
         {
             currentSelect.deselec();
         }
+        SetCurrentSelect(btn);
 
-        currentSelect = btn;
+        GridLayoutGroup gridLayout = GetCurrentLayout();
+        
         gridLayout.spacing = new Vector2(gridLayout.spacing.x, UnselectedYSpacing);
     }
 
+
+    private GridLayoutGroup GetCurrentLayout()
+    {
+        switch (currentState)
+        {
+            case CustoState.Weapon:
+                return weaponGridLayout;
+                break;
+            case CustoState.Color:
+                return colorGridLayout;
+                break;
+            case CustoState.Trail:
+                return trailGridLayout;
+                break;
+            case CustoState.Ready:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+
+        return null;
+    }
+    private void SetCurrentSelect(CustoButton btn)
+    {
+        switch (currentState)
+        {
+            case CustoState.Weapon:
+                currentWeaponSelect = btn;
+                break;
+            case CustoState.Color:
+                currentColorSelect = btn;
+                break;
+            case CustoState.Trail:
+                currentTrailSelect = btn;
+                break;
+            case CustoState.Ready:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+    }
+
+    private CustoButton GetCurrentSelect()
+    {
+        switch (currentState)
+        {
+            case CustoState.Weapon:
+                return currentWeaponSelect;
+                break;
+            case CustoState.Color:
+                return currentColorSelect;
+                break;
+            case CustoState.Trail:
+                return currentTrailSelect;
+                break;
+            case CustoState.Ready:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+
+        return null;
+    }
+
+    private CustoButton[] GetCurrentButtons()
+    {
+        switch (currentState)
+        {
+            case CustoState.Weapon:
+                return weaponButtons;
+                break;
+            case CustoState.Color:
+                return colorsButtons;
+                break;
+            case CustoState.Trail:
+                return trailButtons;
+                break;
+            case CustoState.Ready:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+
+        return null;
+    }
+    
     private void btnSelected(CustoButton btn)
     {
+        CustoButton[] buttons = GetCurrentButtons();
+        
+        CustoButton currentSelect = GetCurrentSelect();
         foreach (CustoButton btns in buttons)
         {
             if (btns != btn && btns!=currentSelect)
@@ -59,6 +180,8 @@ public class CustoMenuManager : MonoBehaviour
             }
         }
 
+        GridLayoutGroup gridLayout = GetCurrentLayout();
+        
         gridLayout.spacing = new Vector2(gridLayout.spacing.x, SelectedYSpacing);
     }
 
