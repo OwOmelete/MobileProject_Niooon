@@ -14,7 +14,7 @@ public class Pointe : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (isImmune) return;
+        if (isImmune || controller.player.CurrentState == Player.PlayerState.OnFoot) return;
         if (other.CompareTag("Hitbox"))
         {
             Pointe opponentPoint = other.GetComponent<Pointe>();

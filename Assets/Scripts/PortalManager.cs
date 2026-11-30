@@ -59,17 +59,14 @@ public class PortalManager : MonoBehaviour
         bool check = false;
         int r = 0;
         
-        Debug.Log(PortalPositionsList.Count);
         while (!check)
         {
             r = Random.Range(0, PortalPositionsList.Count);
-            Debug.Log(r);
             if (!PortalPositionsList[r].portal1.isActive)
             {
                 check = true;
             }
         }
-        Debug.Log("hihi");
         PortalPositionsList[r].portal1.gameObject.SetActive(true);
         PortalPositionsList[r].portal1.LightPortal();
         PortalPositionsList[r].portal2.gameObject.SetActive(true);
