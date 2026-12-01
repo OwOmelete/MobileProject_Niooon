@@ -192,8 +192,6 @@ public class PlayerController : MonoBehaviour
 
         DirectionToRotation();
 
-        speedDisplay.text = CurrentSpeed.ToString();
-
         FinalMovement();
     }
     private void Update()

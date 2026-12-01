@@ -177,7 +177,6 @@ public class Player : MonoBehaviour
 
     private void UpdateHpDisplay()
     {
-        hpDisplay.text = hp.ToString();
     }
 
     public void GetWeaponStats(WeaponData data)
