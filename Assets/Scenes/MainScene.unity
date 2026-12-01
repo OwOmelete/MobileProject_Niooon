@@ -718,6 +718,7 @@ GameObject:
   - component: {fileID: 187125072}
   - component: {fileID: 187125071}
   - component: {fileID: 187125073}
+  - component: {fileID: 187125074}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -834,6 +835,20 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &187125074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 187125070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca4a0c45493483d4fa92efe6078e76e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CloudsMove
+  lightData: {fileID: 187125073}
+  CloudSpeed: 1
 --- !u!1 &216800175 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8200072631254670327, guid: a78c0ec768cdc264a986ae7f9c336c85, type: 3}
@@ -17705,7 +17720,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2000497763
 Transform:
   m_ObjectHideFlags: 0
