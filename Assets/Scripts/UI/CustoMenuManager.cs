@@ -39,6 +39,7 @@ public class CustoMenuManager : MonoBehaviour
     public static event Action UnReady;
 
     [SerializeField] private SkinnedMeshRenderer PrevisuMesh;
+    [SerializeField] private Animator PrevisuAnimator;
 
     private bool isSelected;
     private CustoButton currentWeaponSelect;
@@ -290,6 +291,8 @@ public class CustoMenuManager : MonoBehaviour
                 WeaponAnimator.SetTrigger("T_ComingBack");
                 ColorAnimator.SetTrigger("T_OutMenu");
                 
+                PrevisuAnimator.SetTrigger("T_toWeapons");
+                
                 break;
             case CustoState.Color:
 
@@ -297,11 +300,15 @@ public class CustoMenuManager : MonoBehaviour
                 {
                     WeaponAnimator.SetTrigger("T_Leaving");
                     ColorAnimator.SetTrigger("T_OpeningMenu");
+                    
+                    PrevisuAnimator.SetTrigger("T_toColor");
                 }
                 else
                 {
                     ColorAnimator.SetTrigger("T_ComingBack");
                     TrailAnimator.SetTrigger("T_OutMenu");
+                    
+                    PrevisuAnimator.SetTrigger("T_BackToColor");
                 }
                 
                 weaponGridLayout.gameObject.SetActive(false);
@@ -315,6 +322,8 @@ public class CustoMenuManager : MonoBehaviour
                 {
                     ColorAnimator.SetTrigger("T_Leaving");
                     TrailAnimator.SetTrigger("T_OpeningMenu");
+                    
+                    PrevisuAnimator.SetTrigger("T_toTrail");
                 }
 
                 if (currentState == CustoState.Ready)
@@ -324,7 +333,6 @@ public class CustoMenuManager : MonoBehaviour
                     ReadyAnimator.SetTrigger("T_BackFromReady");
                     
                     UnReady?.Invoke();
-                    
                 }
                 
                 weaponGridLayout.gameObject.SetActive(false);
@@ -357,6 +365,7 @@ public class CustoMenuManager : MonoBehaviour
         WeaponAnimator.ResetControllerState();
         TrailAnimator.ResetControllerState();
         ReadyAnimator.ResetControllerState();
+        PrevisuAnimator.ResetControllerState();
         currentState = CustoState.Weapon;
     }
     
