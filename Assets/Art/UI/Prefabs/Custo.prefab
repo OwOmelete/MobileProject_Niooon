@@ -918,6 +918,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2104856572844034288, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2484597629744055316, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1156,7 +1160,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7957399497921832754, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Size
-      value: 0.8514419
+      value: 0.85144186
       objectReference: {fileID: 0}
     - target: {fileID: 7957399497921832754, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Value
