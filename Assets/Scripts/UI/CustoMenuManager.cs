@@ -1,6 +1,17 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+
+
+[System.Serializable]
+public class PlayerColor
+{
+    public Material LanceMat;
+    public Material HorseMat;
+    public Material KnightMat;
+}
 
 public class CustoMenuManager : MonoBehaviour
 {
@@ -20,15 +31,21 @@ public class CustoMenuManager : MonoBehaviour
     [SerializeField] private GameObject trailParent;
     [SerializeField] private CustoButton[] trailButtons;
     [SerializeField] private GameObject colorParent;
-    [SerializeField] private CustoButton[] colorsButtons;
+    [SerializeField] private CustoButton[] colorButtons;
+    [SerializeField] private PlayerColor[] colors;
+    private Dictionary<CustoButton, Material[]> colorsDict = new();
 
     public static event Action Ready;
     public static event Action UnReady;
+
+    [SerializeField] private SkinnedMeshRenderer PrevisuMesh;
 
     private bool isSelected;
     private CustoButton currentWeaponSelect;
     private CustoButton currentTrailSelect;
     private CustoButton currentColorSelect;
+    
+    
 
     private void OnEnable()
     {
@@ -42,13 +59,14 @@ public class CustoMenuManager : MonoBehaviour
             button.OnBtnEquip += btnEquiped;
             button.OnBtnSelected += btnSelected;
         }
-        foreach (CustoButton button in colorsButtons)
+        foreach (CustoButton button in colorButtons)
         {
             button.OnBtnEquip += btnEquiped;
             button.OnBtnSelected += btnSelected;
         }
     }
-
+    
+    
     private void OnDisable()
     {
         foreach (CustoButton button in weaponButtons)
@@ -59,7 +77,7 @@ public class CustoMenuManager : MonoBehaviour
         {
             button.OnBtnEquip -= btnEquiped;
             button.OnBtnSelected -= btnSelected;
-        }foreach (CustoButton button in colorsButtons)
+        }foreach (CustoButton button in colorButtons)
         {
             button.OnBtnEquip -= btnEquiped;
             button.OnBtnSelected -= btnSelected;
@@ -74,6 +92,12 @@ public class CustoMenuManager : MonoBehaviour
         {
             currentSelect.deselec();
         }
+
+        if (currentState == CustoState.Color)
+        {
+            PrevisuMesh.materials = colorsDict[btn];
+        }
+        
         SetCurrentSelect(btn);
 
         GridLayoutGroup gridLayout = GetCurrentLayout();
@@ -153,7 +177,7 @@ public class CustoMenuManager : MonoBehaviour
                 return weaponButtons;
                 break;
             case CustoState.Color:
-                return colorsButtons;
+                return colorButtons;
                 break;
             case CustoState.Trail:
                 return trailButtons;
@@ -198,7 +222,17 @@ public class CustoMenuManager : MonoBehaviour
 
     private void Start()
     {
-        
+        for (int i = 0; i < colorButtons.Length; i++)
+        {
+            if (i > colors.Length) break;
+            
+            colorsDict.Add(colorButtons[i], new []
+            {
+                colors[i].LanceMat,
+                colors[i].HorseMat,
+                colors[i].KnightMat
+            });
+        }
     }
 
     public void LeftArrow()

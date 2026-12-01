@@ -38,6 +38,9 @@ public class MenuManager : MonoBehaviour
 
     [SerializeField] private GameObject PlayButton;
 
+    [SerializeField] private GameObject CustoPrevisuPlayer1;
+    [SerializeField] private GameObject CustoPrevisuPlayer2;
+
     private int readycount;
     
     public static event Action OnRoundTransitionEnd;
@@ -93,6 +96,9 @@ public class MenuManager : MonoBehaviour
         PlayButton.SetActive(false);
         
         MainMenuUI.SetActive(false);
+
+        CustoPrevisuPlayer1.SetActive(true);
+        CustoPrevisuPlayer2.SetActive(true);
         
         CustoPlayer1.gameObject.SetActive(true);
         CustoPlayer2.gameObject.SetActive(true);
@@ -104,7 +110,8 @@ public class MenuManager : MonoBehaviour
     public void PrepToGame()
     {
         
-        
+        CustoPrevisuPlayer1.SetActive(false);
+        CustoPrevisuPlayer2.SetActive(false);
         CustoPlayer1.gameObject.SetActive(false);
         CustoPlayer2.gameObject.SetActive(false);
         
