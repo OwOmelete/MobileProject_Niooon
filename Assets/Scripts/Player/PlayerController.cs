@@ -56,6 +56,8 @@ public class PlayerController : MonoBehaviour
     [Range(0,1)] private float lastButtonPress;
     public float dashRotationSpeed;
 
+    [SerializeField] private Animator dashAnim;
+
     
     
     bool c = false;
@@ -106,6 +108,7 @@ public class PlayerController : MonoBehaviour
         {
             lastTimeDash = Time.time;
             IsDashing = true;
+            dashAnim.SetTrigger("Dash");
         }
         lastButtonPress = Time.time;
     }
@@ -163,6 +166,8 @@ public class PlayerController : MonoBehaviour
             {
                 StickInputs = player.gamepad.leftStick.value;
             }
+
+            if (player.isControllInverted) StickInputs = -StickInputs;
 
         }
         

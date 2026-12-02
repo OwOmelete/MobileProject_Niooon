@@ -57,6 +57,8 @@ public class Player : MonoBehaviour
     public Gamepad gamepad;
     
     public int ID;
+
+    public bool isControllInverted;
     
     public enum Speed
     {
