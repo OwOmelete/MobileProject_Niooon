@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6abfb1c0e2c0cd04e97014daabef4e35, type: 3}
+  m_Name: WeaponMin
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  maxSpeed: 20
+  maxAcceleration: 10
+  accelerationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -0.4610443
+      outSlope: -0.4610443
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.5697153
+    - serializedVersion: 3
+      time: 0.7164707
+      value: 0.7510306
+      inSlope: -0.7173142
+      outSlope: -0.7173142
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.16588257
+      outWeight: 0.37032184
+    - serializedVersion: 3
+      time: 1.0041647
+      value: 0.16903512
+      inSlope: -4.161236
+      outSlope: -4.161236
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.0727165
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  maxRotationSpeed: 0.4
+  rotationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.1468125
+      value: 0.35748023
+      inSlope: 0.6792894
+      outSlope: 0.6792894
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.21924919
+      outWeight: 0.17666505
+    - serializedVersion: 3
+      time: 0.15249452
+      value: 0.45416108
+      inSlope: 0.04564768
+      outSlope: 0.04564768
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.25581354
+      outWeight: 0.06466534
+    - serializedVersion: 3
+      time: 1.0144631
+      value: 0.18857363
+      inSlope: -0.53513324
+      outSlope: -0.53513324
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.013376407
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  maxDeceleration: 10
+  decelerationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.08716428
+      value: 0.77765226
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 136
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.7358071
+      value: 0.8602209
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 136
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  hp: 5
+  lowSpeedPercent: 0.1
+  mediumSpeedPercent: 0.4
+  highSpeedPercent: 0.8
+  lowSpeedDamage: 0
+  mediumSpeedDamage: 4
+  highSpeedDamage: 6
+  forwardThreshold: 0.7
+  slideThreshold: 1
+  MaxAngleWallStick: 50
