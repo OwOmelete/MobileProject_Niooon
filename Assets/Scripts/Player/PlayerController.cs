@@ -171,7 +171,6 @@ public class PlayerController : MonoBehaviour
             }
 
             if (player.isControllInverted) StickInputs = -StickInputs;
-
         }
         
         

@@ -8607,7 +8607,7 @@ MonoBehaviour:
     portal2: {fileID: 2085794989}
   - portal1: {fileID: 2053049853}
     portal2: {fileID: 1104490552}
-  PortalNumberByRound: 000000000100000002000000
+  PortalNumberByRound: 00000000010000000200000000000000
   TimeBetweenSpawns: 5
 --- !u!4 &1126810760
 Transform:
@@ -17600,7 +17600,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4209184566081884643, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4425144408632096119, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: button
@@ -17636,7 +17636,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8647098439888145608, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9070058251798399056, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_LocalScale.x

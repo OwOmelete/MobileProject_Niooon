@@ -28,6 +28,7 @@ public class PortalManager : MonoBehaviour
 
     private void OnPortalDisappear()
     {
+        if (GameManager.INSTANCE.CurrentRound <= 0) return;
         if (TotalPortal == PortalNumberByRound[GameManager.INSTANCE.CurrentRound - 1])
         {
             LastPortalSpawn = Time.time;
