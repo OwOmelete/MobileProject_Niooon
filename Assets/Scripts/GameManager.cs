@@ -187,14 +187,15 @@ public class GameManager : MonoBehaviour
         {
             hasWinner = true;
             WinnerUI.SetActive(true);
-            WinnerUI.transform.rotation = Quaternion.Euler(0,0,180);
+            WinnerUI.transform.rotation = Quaternion.identity;
+            
         }
 
         if (CurrentP2Score >= RoundToWin)
         {
             hasWinner = true;
             WinnerUI.SetActive(true);
-            WinnerUI.transform.rotation = Quaternion.identity;
+            WinnerUI.transform.rotation = Quaternion.Euler(0,0,180);
         }
     }
 

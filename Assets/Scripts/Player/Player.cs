@@ -60,6 +60,8 @@ public class Player : MonoBehaviour
 
     public bool isControllInverted;
     
+    [SerializeField] private Animator KillVfx;
+    
     public enum Speed
     {
         stop,
@@ -105,7 +107,9 @@ public class Player : MonoBehaviour
         {
             walkController.gameObject.SetActive(false);
             OnDeath?.Invoke(ID);
-            gameObject.SetActive(false);
+            
+            KillVfx.SetTrigger("Kill");
+            //gameObject.SetActive(false);
         }
         
         else if (n == 1)
