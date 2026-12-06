@@ -57,6 +57,10 @@ public class Player : MonoBehaviour
     public Gamepad gamepad;
     
     public int ID;
+
+    public bool isControllInverted;
+    
+    [SerializeField] private Animator KillVfx;
     
     public enum Speed
     {
@@ -103,7 +107,9 @@ public class Player : MonoBehaviour
         {
             walkController.gameObject.SetActive(false);
             OnDeath?.Invoke(ID);
-            gameObject.SetActive(false);
+            
+            KillVfx.SetTrigger("Kill");
+            //gameObject.SetActive(false);
         }
         
         else if (n == 1)
@@ -177,7 +183,6 @@ public class Player : MonoBehaviour
 
     private void UpdateHpDisplay()
     {
-        hpDisplay.text = hp.ToString();
     }
 
     public void GetWeaponStats(WeaponData data)

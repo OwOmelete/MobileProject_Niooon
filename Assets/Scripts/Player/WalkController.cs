@@ -90,6 +90,8 @@ public class WalkController : MonoBehaviour
             Input = player.gamepad.leftStick.value;
         }
         
+        if (player.isControllInverted) Input = -Input;
+        
 
         if(isDashing && Time.time > LastDashTime + DashDuration)
         {

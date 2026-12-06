@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text UIRound;
     [SerializeField] private GameObject WinnerUI;
 
+    [SerializeField] private GameObject Map;
+    [SerializeField] private GameObject Confettis;
     
     
     public static GameManager INSTANCE;
@@ -58,6 +60,9 @@ public class GameManager : MonoBehaviour
         {
             case GameState.MainMenu:
                 
+                Map.SetActive(false);
+                Confettis.SetActive(false);
+                
                 ResetGame();
                 UpdateScore();
                 
@@ -65,6 +70,9 @@ public class GameManager : MonoBehaviour
             case GameState.PreparingGame:
                 break;
             case GameState.InGame:
+                
+                Map.SetActive(true);
+                Confettis.SetActive(true);
                 
                 ResetGame();
                 
@@ -179,14 +187,15 @@ public class GameManager : MonoBehaviour
         {
             hasWinner = true;
             WinnerUI.SetActive(true);
-            WinnerUI.transform.rotation = Quaternion.Euler(0,0,180);
+            WinnerUI.transform.rotation = Quaternion.identity;
+            
         }
 
         if (CurrentP2Score >= RoundToWin)
         {
             hasWinner = true;
             WinnerUI.SetActive(true);
-            WinnerUI.transform.rotation = Quaternion.identity;
+            WinnerUI.transform.rotation = Quaternion.Euler(0,0,180);
         }
     }
 

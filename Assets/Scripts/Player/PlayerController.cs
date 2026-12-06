@@ -56,6 +56,11 @@ public class PlayerController : MonoBehaviour
     [Range(0,1)] private float lastButtonPress;
     public float dashRotationSpeed;
 
+    [SerializeField] private Animator dashAnim;
+
+    [SerializeField] private GameObject leftWallSlide;
+    [SerializeField] private GameObject rightWallSlide;
+
     
     
     bool c = false;
@@ -106,6 +111,7 @@ public class PlayerController : MonoBehaviour
         {
             lastTimeDash = Time.time;
             IsDashing = true;
+            dashAnim.SetTrigger("Dash");
         }
         lastButtonPress = Time.time;
     }
@@ -164,6 +170,7 @@ public class PlayerController : MonoBehaviour
                 StickInputs = player.gamepad.leftStick.value;
             }
 
+            if (player.isControllInverted) StickInputs = -StickInputs;
         }
         
         
@@ -192,8 +199,6 @@ public class PlayerController : MonoBehaviour
 
         DirectionToRotation();
 
-        speedDisplay.text = CurrentSpeed.ToString();
-
         FinalMovement();
     }
     private void Update()
@@ -215,6 +220,9 @@ public class PlayerController : MonoBehaviour
         AutoMove = false;
 
         IsDashing = false;
+
+        CurrentSpeed = 0;
+
         //player.ResetPlayer();
     }
     
@@ -342,6 +350,16 @@ public class PlayerController : MonoBehaviour
                 isWallStick = true;
             }
             isOnWall = true;
+
+            if (player.speedState >= Player.Speed.medium)
+            {
+                leftWallSlide.SetActive(true);
+            }
+            else
+            {
+                leftWallSlide.SetActive(false);
+            }
+            rightWallSlide.SetActive(false);
         }
         else if (rightHit)
         {
@@ -372,9 +390,21 @@ public class PlayerController : MonoBehaviour
             }
             
             isOnWall = true;
+            
+            if (player.speedState >= Player.Speed.medium)
+            {
+                rightWallSlide.SetActive(true);
+            }
+            else
+            {
+                rightWallSlide.SetActive(false);
+            }
+            leftWallSlide.SetActive(false);
         }
         else
         {
+            rightWallSlide.SetActive(false);
+            leftWallSlide.SetActive(false);
             isOnWall = false;
             isWallStick = false;
         }
