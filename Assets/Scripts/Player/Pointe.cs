@@ -14,6 +14,15 @@ public class Pointe : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.CompareTag("Pickup"))
+        {
+            Debug.Log("hihi");
+            controller.canDash = true;
+            other.GetComponent<Ball>().DisableBall();
+
+        }
+
+
         if (isImmune || controller.player.CurrentState == Player.PlayerState.OnFoot) return;
         if (other.CompareTag("Hitbox"))
         {

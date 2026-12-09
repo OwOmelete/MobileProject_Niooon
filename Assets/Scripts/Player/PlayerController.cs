@@ -48,6 +48,8 @@ public class PlayerController : MonoBehaviour
     public float TimeForDashInput;
 
     private bool IsDashCD;
+    public bool canDash;
+
     [SerializeField] private float dashCd;
     private float lastTimeDash = -1000;
 
@@ -107,9 +109,13 @@ public class PlayerController : MonoBehaviour
 
     public void DashDetection()
     {
-        if (Time.time < lastButtonPress + TimeForDashInput && Time.time > lastTimeDash + dashCd && player.CurrentState == Player.PlayerState.OnHorse)
+        //canDash = Time.time < lastButtonPress + TimeForDashInput && Time.time > lastTimeDash + dashCd && player.CurrentState == Player.PlayerState.OnHorse;
+
+
+        if (canDash && player.CurrentState == Player.PlayerState.OnHorse)
         {
             lastTimeDash = Time.time;
+            canDash = false;
             IsDashing = true;
             dashAnim.SetTrigger("Dash");
         }

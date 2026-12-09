@@ -12,7 +12,7 @@ public class WalkController : MonoBehaviour
 
     private Vector2 CurrentDirection;
     private float CurrentSpeed;
-    [SerializeField]private CircleCollider2D collider;
+    [SerializeField] private CircleCollider2D Col;
     private SpriteRenderer sr;
     private Color baseColor;
 
@@ -146,7 +146,7 @@ public class WalkController : MonoBehaviour
 
     private void checkBounce()
     {
-        RaycastHit2D hit = Physics2D.Raycast(transform.position + (Vector3)CurrentDirection* collider.radius * transform.localScale.x * 1.1f, CurrentDirection, CurrentSpeed * Time.fixedDeltaTime, collisionMask);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position + (Vector3)CurrentDirection* Col.radius * transform.localScale.x * 1.1f, CurrentDirection, CurrentSpeed * Time.fixedDeltaTime, collisionMask);
         if (hit)
         {
             CurrentDirection = Vector2.Reflect(CurrentDirection, hit.normal);
