@@ -7,6 +7,9 @@ public class Ball : MonoBehaviour
     private Transform CurrentPoint;
     public Vector3 CurrentVelocity;
 
+    [SerializeField] private SpriteRenderer sr;
+    [SerializeField] private CircleCollider2D col;
+
     [SerializeField] private float DirectionChangeMult;
     [SerializeField] private float PointRange;
     [SerializeField] private float maxVelocity;
@@ -16,6 +19,18 @@ public class Ball : MonoBehaviour
 
     Vector3 PreviousPosition;
 
+
+    [SerializeField] private float MinRespawnTime;
+    [SerializeField] private float MaxRespawnTime;
+    [SerializeField] private AnimationCurve RespawnChanceCurve;
+
+
+    private float CurrentRespawnTime;
+
+    private float LastDeactivation;
+
+
+
     private void Start()
     {
         CurrentPoint = PointsList[0];
@@ -23,6 +38,12 @@ public class Ball : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if(Time.time > LastDeactivation + CurrentRespawnTime)
+        {
+            EnableBall();
+        }
+
+
         ToPoint();
 
         transform.position += CurrentVelocity * Time.fixedDeltaTime * Speed;
@@ -46,7 +67,17 @@ public class Ball : MonoBehaviour
 
     public void DisableBall()
     {
-        gameObject.SetActive(false);
+        sr.enabled = false;
+        col.enabled = false;
+
+        CurrentRespawnTime = MinRespawnTime + (MaxRespawnTime - MinRespawnTime * RespawnChanceCurve.Evaluate(Random.Range(0,1)));
+        LastDeactivation = Time.time;
+    }
+
+    private void EnableBall()
+    {
+        sr.enabled = true;
+        col.enabled = true;
     }
 
     /*private void ToPoint()

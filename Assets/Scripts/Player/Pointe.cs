@@ -16,7 +16,6 @@ public class Pointe : MonoBehaviour
     {
         if (other.CompareTag("Pickup"))
         {
-            Debug.Log("hihi");
             controller.canDash = true;
             other.GetComponent<Ball>().DisableBall();
 
