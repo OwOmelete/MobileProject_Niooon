@@ -13,6 +13,7 @@ public class PortalManager : MonoBehaviour
     [SerializeField] private float TimeBetweenSpawns;
     private float LastPortalSpawn;
     private float TotalPortal;
+    public bool IsActive;
 
     private void OnEnable()
     {
@@ -39,7 +40,7 @@ public class PortalManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (GameManager.INSTANCE.currentState != GameManager.GameState.InGame) return;
+        if (GameManager.INSTANCE.currentState != GameManager.GameState.InGame || !IsActive) return;
         if (GameManager.INSTANCE.CurrentRound == 0) return;
         if (TotalPortal < PortalNumberByRound[GameManager.INSTANCE.CurrentRound - 1] && Time.time > LastPortalSpawn + TimeBetweenSpawns)
         {

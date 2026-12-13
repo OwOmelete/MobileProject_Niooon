@@ -8651,6 +8651,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1126810760}
   - component: {fileID: 1126810759}
+  - component: {fileID: 1126810761}
   m_Layer: 0
   m_Name: MapEventsManagers
   m_TagString: Untagged
@@ -8681,6 +8682,7 @@ MonoBehaviour:
     portal2: {fileID: 1104490552}
   PortalNumberByRound: 00000000010000000200000000000000
   TimeBetweenSpawns: 5
+  IsActive: 0
 --- !u!4 &1126810760
 Transform:
   m_ObjectHideFlags: 0
@@ -8696,6 +8698,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1126810761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126810758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0308abd0065b18546abdbf0c095e53a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventManager
+  _portalManager: {fileID: 1126810759}
+  player1: {fileID: 1903657717}
+  player2: {fileID: 1367191301}
 --- !u!1 &1146441509
 GameObject:
   m_ObjectHideFlags: 0
@@ -15326,6 +15343,14 @@ PrefabInstance:
       propertyPath: hpDisplay
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 4425144408632096119, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
+      propertyPath: weaponDataSmall
+      value: 
+      objectReference: {fileID: 11400000, guid: 71402f3cafbd16c41b24812c8301dc90, type: 2}
+    - target: {fileID: 4425144408632096119, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
+      propertyPath: smallScaleDivider
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5030422566006813192, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -17930,6 +17955,14 @@ PrefabInstance:
     - target: {fileID: 4425144408632096119, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: hpDisplay
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4425144408632096119, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
+      propertyPath: weaponDataSmall
+      value: 
+      objectReference: {fileID: 11400000, guid: 71402f3cafbd16c41b24812c8301dc90, type: 2}
+    - target: {fileID: 4425144408632096119, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
+      propertyPath: smallScaleDivider
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5577843582126096165, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_Size.x

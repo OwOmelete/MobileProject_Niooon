@@ -43,7 +43,12 @@ public class Player : MonoBehaviour
     [HideInInspector] public bool isImmune;
 
     [SerializeField] private WeaponData weaponData;
+    [SerializeField] private WeaponData weaponDataSmall;
 
+    private bool isSmall;
+
+    [SerializeField] private float smallScaleDivider;
+    
     [SerializeField] private float blinkNumberAnim = 3;
 
     [HideInInspector] public Vector3 startPos;
@@ -105,6 +110,7 @@ public class Player : MonoBehaviour
 
         if (n == 2)
         {
+            isImmune = true;
             walkController.gameObject.SetActive(false);
             OnDeath?.Invoke(ID);
             
@@ -142,6 +148,33 @@ public class Player : MonoBehaviour
     {
         SwitchState(PlayerState.OnHorse);
     }
+
+    public void ToSmall()
+    {
+        if (!isSmall)
+        {
+            transform.localScale /= smallScaleDivider;
+            walkController.transform.localScale /= smallScaleDivider;
+            
+            GetWeaponStats(weaponDataSmall);
+            isSmall = true;
+        }
+    }
+
+    public void ToBig()
+    {
+        if (isSmall)
+        {
+            transform.localScale *= smallScaleDivider;
+            walkController.transform.localScale *= smallScaleDivider;
+            
+            GetWeaponStats(weaponData);
+
+            isSmall = false;
+
+        }
+    }
+    
     
     private void SwitchState(PlayerState state)
     {
@@ -174,6 +207,7 @@ public class Player : MonoBehaviour
     public void ResetPlayer()
     {
         HitVisu.SetActive(false);
+        
         hp = maxHp;
         transform.position = startPos;
         isImmune = false;

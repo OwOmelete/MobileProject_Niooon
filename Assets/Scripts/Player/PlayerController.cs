@@ -229,6 +229,8 @@ public class PlayerController : MonoBehaviour
 
         CurrentSpeed = 0;
 
+        canDash = false;
+
         //player.ResetPlayer();
     }
     

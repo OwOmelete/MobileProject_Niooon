@@ -41,6 +41,17 @@ public class GameManager : MonoBehaviour
     public GameState currentState;
 
 
+    private void Awake()
+    {
+        if (INSTANCE != null)
+        {
+            Destroy(gameObject);
+        }
+        INSTANCE = this;
+        DontDestroyOnLoad(this);
+    }
+
+    
     private void OnEnable()
     {
         MenuManager.OnRoundTransitionEnd += EndRoundTransition;
@@ -110,16 +121,7 @@ public class GameManager : MonoBehaviour
     }
     
     
-    private void Awake()
-    {
-        if (INSTANCE != null)
-        {
-            Destroy(gameObject);
-        }
-        INSTANCE = this;
-        DontDestroyOnLoad(this);
-    }
-
+    
     private void Start()
     {
         DebugManager.instance.enableRuntimeUI = false;
