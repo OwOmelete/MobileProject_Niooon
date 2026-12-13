@@ -21,6 +21,9 @@ public class EventManager : MonoBehaviour
         EndEvent?.Invoke();
 
         int r = Random.Range(0, 2);
+        
+        Debug.Log(r);
+        
         if (r == 0)
         {
             PortalEvent();

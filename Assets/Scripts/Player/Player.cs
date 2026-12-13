@@ -110,6 +110,7 @@ public class Player : MonoBehaviour
 
         if (n == 2)
         {
+            isImmune = true;
             walkController.gameObject.SetActive(false);
             OnDeath?.Invoke(ID);
             
@@ -206,6 +207,7 @@ public class Player : MonoBehaviour
     public void ResetPlayer()
     {
         HitVisu.SetActive(false);
+        
         hp = maxHp;
         transform.position = startPos;
         isImmune = false;
