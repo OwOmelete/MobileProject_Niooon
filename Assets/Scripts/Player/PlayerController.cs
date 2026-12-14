@@ -38,6 +38,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Button Accel;
     [SerializeField] private GameObject Arrow;
 
+    [SerializeField] private ParticleSystem canDashVfx;
+
     [HideInInspector]
     public bool IsStuned;
     public float StunTime;
@@ -112,7 +114,7 @@ public class PlayerController : MonoBehaviour
         //canDash = Time.time < lastButtonPress + TimeForDashInput && Time.time > lastTimeDash + dashCd && player.CurrentState == Player.PlayerState.OnHorse;
 
 
-        if (canDash && player.CurrentState == Player.PlayerState.OnHorse)
+        if (canDash && player.CurrentState == Player.PlayerState.OnHorse && Time.time < lastButtonPress + TimeForDashInput)
         {
             lastTimeDash = Time.time;
             canDash = false;
@@ -161,6 +163,15 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (canDash && !canDashVfx.isPlaying)
+        {
+            canDashVfx.Play();
+        }
+        else if(!canDash && canDashVfx.isPlaying)
+        {
+            canDashVfx.Stop();
+        }
+        
         if (!player.canMove)
         {
             return;
@@ -313,6 +324,8 @@ public class PlayerController : MonoBehaviour
 
     void HandleSlide()
     {
+        if (player.speedState == Player.Speed.stop) return; 
+        
         RaycastHit2D frontHit = Physics2D.Raycast(transform.position, (transform.up * 1.2f), 1.2f, collisionMask);
         
         RaycastHit2D leftHit = Physics2D.Raycast(transform.position - transform.up * 0.25f, (transform.up - transform.right * 0.8f), 0.6f, collisionMask);

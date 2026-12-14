@@ -1,10 +1,13 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Random = UnityEngine.Random;
 
 public class Ball : MonoBehaviour
 {
     [SerializeField] private Transform[] PointsList;
     private Transform CurrentPoint;
+    private Transform PreviousPoint;
     public Vector3 CurrentVelocity;
 
     [SerializeField] private SpriteRenderer sr;
@@ -15,6 +18,7 @@ public class Ball : MonoBehaviour
     [SerializeField] private float maxVelocity;
     [SerializeField] private float Speed;
 
+    public bool isActive;
 
 
     Vector3 PreviousPosition;
@@ -29,15 +33,39 @@ public class Ball : MonoBehaviour
 
     private float LastDeactivation;
 
-
+    private void OnEnable()
+    {
+        MenuManager.OnRoundTransitionEnd += OnRoundEnd;
+        
+    }
+    private void OnDisable()
+    {
+        MenuManager.OnRoundTransitionEnd -= OnRoundEnd;
+    }
 
     private void Start()
     {
         CurrentPoint = PointsList[0];
+        DisableBall();
     }
 
+    private void OnRoundEnd()
+    {
+        isActive = true;
+        EnableBall();
+        
+    }
+    
     private void FixedUpdate()
     {
+        if (!isActive) return;
+
+        if (GameManager.INSTANCE.currentState != GameManager.GameState.InGame)
+        {
+            DisableBall();
+            isActive = false;
+            return;
+        }
         if(Time.time > LastDeactivation + CurrentRespawnTime)
         {
             EnableBall();
@@ -60,8 +88,27 @@ public class Ball : MonoBehaviour
 
     private void ChangePoint()
     {
-        int r = Random.Range(0, PointsList.Length);
-        CurrentPoint = PointsList[r];
+        int idx = 0;
+        bool check = false;
+        while (!check)
+        {
+            int r = Random.Range(0, PointsList.Length);
+            idx = r;
+
+            if (PointsList[r] == CurrentPoint || PointsList[r] == PreviousPoint)
+            {
+                idx = r;
+                continue;
+            }
+            else
+            {
+                check = true;
+            }
+        }
+
+        PreviousPoint = CurrentPoint;
+        CurrentPoint = PointsList[idx];
+
         PreviousPosition = transform.position;
     }
 
@@ -70,14 +117,22 @@ public class Ball : MonoBehaviour
         sr.enabled = false;
         col.enabled = false;
 
-        CurrentRespawnTime = MinRespawnTime + (MaxRespawnTime - MinRespawnTime * RespawnChanceCurve.Evaluate(Random.Range(0,1)));
-        LastDeactivation = Time.time;
+        
+        if (GameManager.INSTANCE.currentState == GameManager.GameState.InGame)
+        {   
+            CurrentRespawnTime = MinRespawnTime + (MaxRespawnTime - MinRespawnTime * RespawnChanceCurve.Evaluate(Random.Range(0,1)));
+            LastDeactivation = Time.time;
+        }
     }
 
     private void EnableBall()
     {
-        sr.enabled = true;
-        col.enabled = true;
+        if (GameManager.INSTANCE.currentState == GameManager.GameState.InGame)
+        {
+            sr.enabled = true;
+            col.enabled = true;   
+        }
+        
     }
 
     /*private void ToPoint()
