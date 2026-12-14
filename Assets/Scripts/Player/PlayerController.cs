@@ -38,6 +38,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Button Accel;
     [SerializeField] private GameObject Arrow;
 
+    [SerializeField] private ParticleSystem canDashVfx;
+
     [HideInInspector]
     public bool IsStuned;
     public float StunTime;
@@ -161,6 +163,15 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (canDash && !canDashVfx.isPlaying)
+        {
+            canDashVfx.Play();
+        }
+        else if(!canDash && canDashVfx.isPlaying)
+        {
+            canDashVfx.Stop();
+        }
+        
         if (!player.canMove)
         {
             return;
