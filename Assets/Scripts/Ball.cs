@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Random = UnityEngine.Random;
 
 public class Ball : MonoBehaviour
 {
@@ -29,13 +31,26 @@ public class Ball : MonoBehaviour
 
     private float LastDeactivation;
 
-
+    private void OnEnable()
+    {
+        MenuManager.OnRoundTransitionEnd += OnRoundEnd;
+    }
+    private void OnDisable()
+    {
+        MenuManager.OnRoundTransitionEnd -= OnRoundEnd;
+    }
 
     private void Start()
     {
         CurrentPoint = PointsList[0];
     }
 
+    private void OnRoundEnd()
+    {
+        Debug.Log("hihi");
+        EnableBall();
+    }
+    
     private void FixedUpdate()
     {
         if(Time.time > LastDeactivation + CurrentRespawnTime)
