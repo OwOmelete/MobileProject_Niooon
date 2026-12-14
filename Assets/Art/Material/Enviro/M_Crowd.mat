@@ -143,6 +143,6 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _Wind_Movement: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _Wind_Movement_Right_Left: {r: 4, g: 4, b: 0, a: 0}
-    - _Wind_Movement_Up_Down: {r: 2, g: 2, b: 0, a: 0}
+    - _Wind_Movement_Up_Down: {r: 1.5, g: 1.5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
