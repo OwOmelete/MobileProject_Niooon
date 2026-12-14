@@ -178,7 +178,7 @@ public class MenuManager : MonoBehaviour
         RoundTransitionUI.SetActive(false);
         
         InGameUI.SetActive(true);
-        
+        Debug.Log("end");
         OnRoundTransitionEnd?.Invoke();
     }
 }
