@@ -65,6 +65,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject leftWallSlide;
     [SerializeField] private GameObject rightWallSlide;
 
+    [Header("Ice")] [SerializeField] private float iceRotationMult = 0.2f;
+    [Header("Ice")] [SerializeField] private float iceDecelerationMult = 0.15f;
+    [Header("Ice")] [SerializeField] private float iceAccelerationMult = 0.75f;
+
+    private bool isOnIce = false;
+    
     
     
     bool c = false;
@@ -160,6 +166,23 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Ice"))
+        {
+            Debug.Log("ice");
+            isOnIce = true;
+        }
+    }
+
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Ice"))
+        {
+            isOnIce = false;
+        }
+    }
 
     private void FixedUpdate()
     {
@@ -200,9 +223,18 @@ public class PlayerController : MonoBehaviour
                 IsStuned = false;
             }
         }
+        
         else if (!IsDashing)
         {
-            CurrentDirection = Vector2.Lerp(CurrentDirection, StickInputs, player.maxRotationSpeed * player.rotationCurve.Evaluate(maxSpeedPercent)).normalized;
+            if (isOnIce)
+            {
+                CurrentDirection = Vector2.Lerp(CurrentDirection, StickInputs, player.maxRotationSpeed * iceRotationMult * player.rotationCurve.Evaluate(maxSpeedPercent)).normalized;
+                
+            }
+            else
+            {
+                CurrentDirection = Vector2.Lerp(CurrentDirection, StickInputs, player.maxRotationSpeed * player.rotationCurve.Evaluate(maxSpeedPercent)).normalized;
+            }
         }
         else
         {
@@ -290,10 +322,18 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        float IceAcc = 1;
+        float IceDec = 1;
+        if (isOnIce)
+        {
+            IceAcc = iceAccelerationMult;
+            IceDec = iceDecelerationMult;
+        }
+        
 
         if (player.CurrentState == Player.PlayerState.OnFoot)
         {
-            CurrentSpeed -= player.maxDeceleration * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
+            CurrentSpeed -= player.maxDeceleration * IceDec * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
         }
         else if (IsDashing)
         {
@@ -302,22 +342,24 @@ public class PlayerController : MonoBehaviour
         }
         else if (StickInputs == Vector2.zero && (AutoMove))
         {
-            CurrentSpeed += player.acceleration * player.accelerationCurve.Evaluate(maxSpeedPercent) *
+            CurrentSpeed += player.acceleration * IceAcc * player.accelerationCurve.Evaluate(maxSpeedPercent) *
                             Time.fixedDeltaTime;
         }
         else if (isWallStick && AutoMove)
         {
-            CurrentSpeed += player.acceleration * player.accelerationCurve.Evaluate(maxSpeedPercent) *
+            CurrentSpeed += player.acceleration * IceAcc * player.accelerationCurve.Evaluate(maxSpeedPercent) *
                             Time.fixedDeltaTime;
         }
         else if (AutoMove)
         {
-            CurrentSpeed += (Vector2.Dot(StickInputs, CurrentDirection) - player.forwardThreshold) * player.acceleration * player.accelerationCurve.Evaluate(maxSpeedPercent) / ((player.forwardThreshold - 1) * -1) * Time.fixedDeltaTime;
+            CurrentSpeed += (Vector2.Dot(StickInputs, CurrentDirection) - player.forwardThreshold) * player.acceleration * IceAcc * player.accelerationCurve.Evaluate(maxSpeedPercent) / ((player.forwardThreshold - 1) * -1) * Time.fixedDeltaTime;
         }
         else 
         {
-            CurrentSpeed -= player.maxDeceleration * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
+            CurrentSpeed -= player.maxDeceleration * IceDec * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
         }
+        
+        
         CurrentSpeed = Mathf.Clamp(CurrentSpeed, 0, player.maxSpeed);
     }
 
