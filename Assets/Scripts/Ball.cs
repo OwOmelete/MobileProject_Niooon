@@ -7,6 +7,7 @@ public class Ball : MonoBehaviour
 {
     [SerializeField] private Transform[] PointsList;
     private Transform CurrentPoint;
+    private Transform PreviousPoint;
     public Vector3 CurrentVelocity;
 
     [SerializeField] private SpriteRenderer sr;
@@ -75,8 +76,27 @@ public class Ball : MonoBehaviour
 
     private void ChangePoint()
     {
-        int r = Random.Range(0, PointsList.Length);
-        CurrentPoint = PointsList[r];
+        int idx = 0;
+        bool check = false;
+        while (!check)
+        {
+            int r = Random.Range(0, PointsList.Length);
+            idx = r;
+
+            if (PointsList[r] == CurrentPoint || PointsList[r] == PreviousPoint)
+            {
+                idx = r;
+                continue;
+            }
+            else
+            {
+                check = true;
+            }
+        }
+
+        PreviousPoint = CurrentPoint;
+        CurrentPoint = PointsList[idx];
+
         PreviousPosition = transform.position;
     }
 
