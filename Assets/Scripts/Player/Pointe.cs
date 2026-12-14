@@ -16,9 +16,9 @@ public class Pointe : MonoBehaviour
     {
         if (other.CompareTag("Pickup"))
         {
+            if (controller.player.speedState == Player.Speed.stop) return;
             controller.canDash = true;
             other.GetComponent<Ball>().DisableBall();
-
         }
 
 
