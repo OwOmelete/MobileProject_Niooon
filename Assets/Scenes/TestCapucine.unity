@@ -1928,6 +1928,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Map
       objectReference: {fileID: 0}
+    - target: {fileID: 8051148190662742760, guid: d375e4d3e92d60d4988ad95f1bc937a9, type: 3}
+      propertyPath: m_CastShadows
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8064786389622648141, guid: d375e4d3e92d60d4988ad95f1bc937a9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.75
