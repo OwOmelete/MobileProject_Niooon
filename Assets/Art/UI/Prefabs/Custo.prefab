@@ -4359,7 +4359,7 @@ PrefabInstance:
     - target: {fileID: 195813912977796195, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 03a1223ed1db89945a44f7f3352669d9, type: 3}
+      objectReference: {fileID: 21300000, guid: 284648d48bd7fd845bacf460564ecce7, type: 3}
     - target: {fileID: 365690721611791861, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
@@ -4367,7 +4367,7 @@ PrefabInstance:
     - target: {fileID: 402115377558849561, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 03a1223ed1db89945a44f7f3352669d9, type: 3}
+      objectReference: {fileID: 21300000, guid: a428bfb970d5f6c448e12e938ce9f865, type: 3}
     - target: {fileID: 670961713958353392, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4567,7 +4567,7 @@ PrefabInstance:
     - target: {fileID: 2556192754608493078, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 03a1223ed1db89945a44f7f3352669d9, type: 3}
+      objectReference: {fileID: 21300000, guid: 0696227adb28d6145b6abdf8d711b214, type: 3}
     - target: {fileID: 2904272243826037704, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4831,7 +4831,7 @@ PrefabInstance:
     - target: {fileID: 6453826654563968317, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 03a1223ed1db89945a44f7f3352669d9, type: 3}
+      objectReference: {fileID: 21300000, guid: 6d162a3414199da4b961f10e053bc096, type: 3}
     - target: {fileID: 7014422507692751474, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -7.220001
@@ -4850,7 +4850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7957399497921832754, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Size
-      value: 0.8630589
+      value: 0.8630588
       objectReference: {fileID: 0}
     - target: {fileID: 7957399497921832754, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Value
@@ -4911,7 +4911,7 @@ PrefabInstance:
     - target: {fileID: 8929379041856714218, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 03a1223ed1db89945a44f7f3352669d9, type: 3}
+      objectReference: {fileID: 21300000, guid: 1854ade826ee1054797b1daedb7ca60b, type: 3}
     - target: {fileID: 9063047629553958525, guid: c3aaa696b505ae54d84193b75ae69735, type: 3}
       propertyPath: m_Sprite
       value: 
