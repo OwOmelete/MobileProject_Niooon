@@ -14,6 +14,8 @@ public class Pointe : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (controller.player.IsDead) return;
+
         if (other.CompareTag("Pickup"))
         {
             if (controller.player.speedState == Player.Speed.stop) return;

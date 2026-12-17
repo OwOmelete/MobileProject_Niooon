@@ -148,6 +148,7 @@ public class PlayerController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (player.IsDead) return;
         if (player.IsController)
         {
             if (player.gamepad.aButton.wasPressedThisFrame)
@@ -187,6 +188,7 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (player.IsDead) return;
         if (canDash && !canDashVfx.isPlaying)
         {
             canDashVfx.Play();

@@ -31,6 +31,8 @@ public class Player : MonoBehaviour
     [HideInInspector] public float maxDeceleration;
     [HideInInspector] public AnimationCurve decelerationCurve;
 
+    [HideInInspector] public bool IsDead;
+
     [HideInInspector] public Vector2 hitDirection;
     [HideInInspector] public float hitSpeed;
 
@@ -115,6 +117,7 @@ public class Player : MonoBehaviour
             OnDeath?.Invoke(ID);
             
             KillVfx.SetTrigger("Kill");
+            IsDead = true;
             //gameObject.SetActive(false);
         }
         
@@ -128,6 +131,7 @@ public class Player : MonoBehaviour
             else if (CurrentState == PlayerState.OnFoot)
             {
                 walkController.gameObject.SetActive(false);
+                IsDead = true;
                 OnDeath?.Invoke(ID);
                 gameObject.SetActive(false);
             }
@@ -213,6 +217,7 @@ public class Player : MonoBehaviour
         isImmune = false;
         SwitchState(PlayerState.OnHorse);
         UpdateHpDisplay();
+        IsDead = false;
     }
 
     private void UpdateHpDisplay()
