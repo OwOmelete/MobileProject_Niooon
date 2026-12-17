@@ -6,6 +6,7 @@ using Random = UnityEngine.Random;
 public class Ball : MonoBehaviour
 {
     [SerializeField] private Transform[] PointsList;
+    [SerializeField] private Transform[] SpawnPoints;
     private Transform CurrentPoint;
     private Transform PreviousPoint;
     public Vector3 CurrentVelocity;
@@ -19,6 +20,7 @@ public class Ball : MonoBehaviour
     [SerializeField] private float Speed;
 
     public bool isActive;
+    private bool canSpawn;
 
 
     Vector3 PreviousPosition;
@@ -36,11 +38,13 @@ public class Ball : MonoBehaviour
     private void OnEnable()
     {
         MenuManager.OnRoundTransitionEnd += OnRoundEnd;
+        PlayerController.OnDash += OnDash;
         
     }
     private void OnDisable()
     {
         MenuManager.OnRoundTransitionEnd -= OnRoundEnd;
+        PlayerController.OnDash -= OnDash;
     }
 
     private void Start()
@@ -49,10 +53,16 @@ public class Ball : MonoBehaviour
         DisableBall();
     }
 
+    private void OnDash()
+    {
+        canSpawn = true;
+    }
+
     private void OnRoundEnd()
     {
+        DisableBall();
         isActive = true;
-        EnableBall();
+        canSpawn = false;
         
     }
     
@@ -63,10 +73,9 @@ public class Ball : MonoBehaviour
         if (GameManager.INSTANCE.currentState != GameManager.GameState.InGame)
         {
             DisableBall();
-            isActive = false;
             return;
         }
-        if(Time.time > LastDeactivation + CurrentRespawnTime)
+        if(Time.time > LastDeactivation + CurrentRespawnTime && canSpawn)
         {
             EnableBall();
         }
@@ -129,6 +138,8 @@ public class Ball : MonoBehaviour
     {
         if (GameManager.INSTANCE.currentState == GameManager.GameState.InGame)
         {
+            transform.position = SpawnPoints[Random.Range(0, SpawnPoints.Length)].position;
+
             sr.enabled = true;
             col.enabled = true;   
         }
