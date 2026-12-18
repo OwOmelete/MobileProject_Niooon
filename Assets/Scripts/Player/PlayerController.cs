@@ -70,8 +70,8 @@ public class PlayerController : MonoBehaviour
     [Header("Ice")] [SerializeField] private float iceAccelerationMult = 0.75f;
 
     private bool isOnIce = false;
-    
-    
+
+    public static event Action OnDash;
     
     bool c = false;
     private bool isWallStick = false;
@@ -126,6 +126,7 @@ public class PlayerController : MonoBehaviour
             canDash = false;
             IsDashing = true;
             dashAnim.SetTrigger("Dash");
+            OnDash?.Invoke();
         }
         lastButtonPress = Time.time;
     }
@@ -147,6 +148,7 @@ public class PlayerController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (player.IsDead) return;
         if (player.IsController)
         {
             if (player.gamepad.aButton.wasPressedThisFrame)
@@ -186,6 +188,7 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (player.IsDead) return;
         if (canDash && !canDashVfx.isPlaying)
         {
             canDashVfx.Play();

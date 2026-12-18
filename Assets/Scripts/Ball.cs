@@ -6,6 +6,7 @@ using Random = UnityEngine.Random;
 public class Ball : MonoBehaviour
 {
     [SerializeField] private Transform[] PointsList;
+    [SerializeField] private Transform[] SpawnPoints;
     private Transform CurrentPoint;
     private Transform PreviousPoint;
     public Vector3 CurrentVelocity;
@@ -19,6 +20,7 @@ public class Ball : MonoBehaviour
     [SerializeField] private float Speed;
 
     public bool isActive;
+    private bool canSpawn;
 
 
     Vector3 PreviousPosition;
@@ -36,11 +38,13 @@ public class Ball : MonoBehaviour
     private void OnEnable()
     {
         MenuManager.OnRoundTransitionEnd += OnRoundEnd;
+        PlayerController.OnDash += OnDash;
         
     }
     private void OnDisable()
     {
         MenuManager.OnRoundTransitionEnd -= OnRoundEnd;
+        PlayerController.OnDash -= OnDash;
     }
 
     private void Start()
@@ -49,10 +53,17 @@ public class Ball : MonoBehaviour
         DisableBall();
     }
 
+    private void OnDash()
+    {
+        DisableBall();
+        canSpawn = true;
+    }
+
     private void OnRoundEnd()
     {
+        DisableBall();
         isActive = true;
-        EnableBall();
+        canSpawn = true;
         
     }
     
@@ -63,11 +74,11 @@ public class Ball : MonoBehaviour
         if (GameManager.INSTANCE.currentState != GameManager.GameState.InGame)
         {
             DisableBall();
-            isActive = false;
             return;
         }
-        if(Time.time > LastDeactivation + CurrentRespawnTime)
+        if(Time.time > LastDeactivation + CurrentRespawnTime && canSpawn)
         {
+            canSpawn = false;
             EnableBall();
         }
 
@@ -119,8 +130,9 @@ public class Ball : MonoBehaviour
 
         
         if (GameManager.INSTANCE.currentState == GameManager.GameState.InGame)
-        {   
-            CurrentRespawnTime = MinRespawnTime + (MaxRespawnTime - MinRespawnTime * RespawnChanceCurve.Evaluate(Random.Range(0,1)));
+        {
+            CurrentRespawnTime = MinRespawnTime + ((MaxRespawnTime - MinRespawnTime) * RespawnChanceCurve.Evaluate(Random.Range(0f,1f)));
+            Debug.Log(CurrentRespawnTime);
             LastDeactivation = Time.time;
         }
     }
@@ -129,6 +141,8 @@ public class Ball : MonoBehaviour
     {
         if (GameManager.INSTANCE.currentState == GameManager.GameState.InGame)
         {
+            transform.position = SpawnPoints[Random.Range(0, SpawnPoints.Length)].position;
+
             sr.enabled = true;
             col.enabled = true;   
         }
