@@ -55,6 +55,7 @@ public class Ball : MonoBehaviour
 
     private void OnDash()
     {
+        DisableBall();
         canSpawn = true;
     }
 
@@ -62,7 +63,7 @@ public class Ball : MonoBehaviour
     {
         DisableBall();
         isActive = true;
-        canSpawn = false;
+        canSpawn = true;
         
     }
     
@@ -77,6 +78,7 @@ public class Ball : MonoBehaviour
         }
         if(Time.time > LastDeactivation + CurrentRespawnTime && canSpawn)
         {
+            canSpawn = false;
             EnableBall();
         }
 
@@ -128,8 +130,9 @@ public class Ball : MonoBehaviour
 
         
         if (GameManager.INSTANCE.currentState == GameManager.GameState.InGame)
-        {   
-            CurrentRespawnTime = MinRespawnTime + (MaxRespawnTime - MinRespawnTime * RespawnChanceCurve.Evaluate(Random.Range(0,1)));
+        {
+            CurrentRespawnTime = MinRespawnTime + ((MaxRespawnTime - MinRespawnTime) * RespawnChanceCurve.Evaluate(Random.Range(0f,1f)));
+            Debug.Log(CurrentRespawnTime);
             LastDeactivation = Time.time;
         }
     }
