@@ -36,6 +36,13 @@ public class WalkController : MonoBehaviour
     [SerializeField] private float TimeForDashInput;
     private float LastDashTime = -1000;
 
+    private bool mount;
+    private bool mountCheck;
+
+    private Player _player;
+    private Collider2D coll;
+    
+    
     private Coroutine dmgCoroutine;
 
 
@@ -68,6 +75,17 @@ public class WalkController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (Time.time > lastEjectTime + DelayForMount && mountCheck)
+        {
+            mountCheck = false;
+            if (mount)
+            {
+                mount = false;
+                _player.OnHorse();
+            }
+        }
+        
+        
         if(CurrentSpeed <= LaunchSpeedToStop)
         {
             player.isImmune = false;
@@ -139,8 +157,26 @@ public class WalkController : MonoBehaviour
             Player p = other.transform.parent.parent.parent.GetComponent<Player>();
             if (p.ID == player.ID)
             {
+                mount = false;
                 p.OnHorse();
             }
+        }
+        else if(other.CompareTag("Hurtbox"))
+        {
+            _player = other.transform.parent.parent.parent.GetComponent<Player>();
+            if (_player.ID == player.ID)
+            {
+                coll = other;
+                mount = true;
+            }
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other == coll)
+        {
+            mount = false;
         }
     }
 
@@ -194,6 +230,8 @@ public class WalkController : MonoBehaviour
         lastEjectTime = Time.time;
         player.isImmune = true;
 
+        mountCheck = true;
+
         isLaunched = true;
         CurrentDirection = dir;
         CurrentSpeed = speed;
@@ -205,7 +243,7 @@ public class WalkController : MonoBehaviour
     private void PlayCoroutine()
     {
         if (dmgCoroutine != null)
-        {
+        { 
             StopCoroutine(dmgCoroutine);
         }
 

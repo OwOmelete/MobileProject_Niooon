@@ -15351,6 +15351,10 @@ PrefabInstance:
       value: 0.2557255
       objectReference: {fileID: 0}
     - target: {fileID: 1626471187942095453, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626471187942095453, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -15601,6 +15605,10 @@ PrefabInstance:
     - target: {fileID: 6205388143890122259, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6895061018438625326, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
+      propertyPath: m_ContactCaptureLayers.m_Bits
+      value: 951
       objectReference: {fileID: 0}
     - target: {fileID: 8647098439888145608, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_Color.b
@@ -18247,6 +18255,10 @@ PrefabInstance:
       value: 0.26186562
       objectReference: {fileID: 0}
     - target: {fileID: 1626471187942095453, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1626471187942095453, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -18361,6 +18373,10 @@ PrefabInstance:
     - target: {fileID: 6205388143890122259, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6895061018438625326, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
+      propertyPath: m_ContactCaptureLayers.m_Bits
+      value: 951
       objectReference: {fileID: 0}
     - target: {fileID: 8647098439888145608, guid: 41009ae2b28f5c640a17b6031ccdec87, type: 3}
       propertyPath: m_Enabled

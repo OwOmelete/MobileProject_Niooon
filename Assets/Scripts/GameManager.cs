@@ -156,10 +156,31 @@ public class GameManager : MonoBehaviour
         {
             CurrentP2Score++;
         }
+
+        if (CurrentP1Score >= RoundToWin )
+        {
+            hasWinner = true;
+            Winner = 1;
+        }
+        if (CurrentP2Score >= RoundToWin )
+        {
+            hasWinner = true;
+            Winner = 2;
+        }
+        
         AddScoreToUi(player);
         UpdateScore();
         CurrentRound += 1;
-        UIRound.text = "Round " + (CurrentRound);
+
+        if (hasWinner)
+        {
+            UIRound.text = "Victoire !";
+        }
+        else
+        {
+            
+            UIRound.text = "Round " + (CurrentRound);
+        }
     }
 
     private void AddScoreToUi(int player)
@@ -187,7 +208,6 @@ public class GameManager : MonoBehaviour
     {
         if (CurrentP1Score >= RoundToWin)
         {
-            hasWinner = true;
             WinnerUI.SetActive(true);
             WinnerUI.transform.rotation = Quaternion.identity;
             
@@ -195,7 +215,6 @@ public class GameManager : MonoBehaviour
 
         if (CurrentP2Score >= RoundToWin)
         {
-            hasWinner = true;
             WinnerUI.SetActive(true);
             WinnerUI.transform.rotation = Quaternion.Euler(0,0,180);
         }
