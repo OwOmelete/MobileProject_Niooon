@@ -132,7 +132,6 @@ public class Ball : MonoBehaviour
         if (GameManager.INSTANCE.currentState == GameManager.GameState.InGame)
         {
             CurrentRespawnTime = MinRespawnTime + ((MaxRespawnTime - MinRespawnTime) * RespawnChanceCurve.Evaluate(Random.Range(0f,1f)));
-            Debug.Log(CurrentRespawnTime);
             LastDeactivation = Time.time;
         }
     }

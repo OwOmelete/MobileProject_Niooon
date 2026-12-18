@@ -27,12 +27,10 @@ public class EventManager : MonoBehaviour
         if (r == 0)
         {
             PortalEvent();
-            Debug.Log("portal");
         }
         else
         {
             ShrinkEvent();
-            Debug.Log("shrink");
         }
 
     }
