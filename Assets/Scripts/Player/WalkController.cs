@@ -34,6 +34,9 @@ public class WalkController : MonoBehaviour
     [SerializeField] private float LaunchSpeedToStop;
     private float lastButtonPress;
     [SerializeField] private float TimeForDashInput;
+    [SerializeField] private Animator animator;
+    
+    
     private float LastDashTime = -1000;
 
     private bool mount;
@@ -91,6 +94,7 @@ public class WalkController : MonoBehaviour
             player.isImmune = false;
             isLaunched = false;
             CurrentSpeed = 0;
+            animator.SetTrigger("Impact");
         }
 
         if (isLaunched)
@@ -145,6 +149,7 @@ public class WalkController : MonoBehaviour
             isDashing = true;
             LastDashTime = Time.time;
             DashDir = CurrentDirection;
+            animator.SetTrigger("IsDash");
             PlayCoroutine();
         }
         lastButtonPress = Time.time;
@@ -202,6 +207,8 @@ public class WalkController : MonoBehaviour
         {
             Displacement = (Vector3)(CurrentDirection * CurrentSpeed * Time.fixedDeltaTime);
         }
+
+        animator.SetBool("IsRunning", (Displacement.magnitude > 0.1f));
         
         transform.position += Displacement;
     }
@@ -226,6 +233,8 @@ public class WalkController : MonoBehaviour
             sr = GetComponent<SpriteRenderer>();
             baseColor = sr.color;
         }
+
+        animator.SetTrigger("IsAir");
         
         lastEjectTime = Time.time;
         player.isImmune = true;

@@ -11,7 +11,7 @@ public class Ball : MonoBehaviour
     private Transform PreviousPoint;
     public Vector3 CurrentVelocity;
 
-    [SerializeField] private SpriteRenderer sr;
+    [SerializeField] private GameObject ballVisuals;
     [SerializeField] private CircleCollider2D col;
 
     [SerializeField] private float DirectionChangeMult;
@@ -125,7 +125,7 @@ public class Ball : MonoBehaviour
 
     public void DisableBall()
     {
-        sr.enabled = false;
+        ballVisuals.SetActive(false);
         col.enabled = false;
 
         
@@ -142,7 +142,7 @@ public class Ball : MonoBehaviour
         {
             transform.position = SpawnPoints[Random.Range(0, SpawnPoints.Length)].position;
 
-            sr.enabled = true;
+            ballVisuals.SetActive(true);
             col.enabled = true;   
         }
         

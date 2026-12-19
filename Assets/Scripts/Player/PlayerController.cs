@@ -40,6 +40,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private ParticleSystem canDashVfx;
 
+    [SerializeField] private Animator animator;
+
     [HideInInspector]
     public bool IsStuned;
     public float StunTime;
@@ -125,6 +127,7 @@ public class PlayerController : MonoBehaviour
             lastTimeDash = Time.time;
             canDash = false;
             IsDashing = true;
+            animator.SetTrigger("T_Dash");
             dashAnim.SetTrigger("Dash");
             OnDash?.Invoke();
         }
@@ -361,7 +364,18 @@ public class PlayerController : MonoBehaviour
         {
             CurrentSpeed -= player.maxDeceleration * IceDec * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
         }
-        
+
+        if (player.CurrentState != Player.PlayerState.OnFoot)
+        {
+            if (CurrentSpeed > 0.1f)
+            {
+                animator.SetBool("IsRunning", true);
+            }
+            else
+            {
+                animator.SetBool("IsRunning", false);
+            }
+        }
         
         CurrentSpeed = Mathf.Clamp(CurrentSpeed, 0, player.maxSpeed);
     }
