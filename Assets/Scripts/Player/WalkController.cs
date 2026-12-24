@@ -13,7 +13,6 @@ public class WalkController : MonoBehaviour
     private Vector2 CurrentDirection;
     private float CurrentSpeed;
     [SerializeField] private CircleCollider2D Col;
-    private SpriteRenderer sr;
     private Color baseColor;
 
     private bool isLaunched;
@@ -52,17 +51,6 @@ public class WalkController : MonoBehaviour
     private void Start()
     {
         
-    }
-
-    IEnumerator damageAnim()
-    {
-        while(player.isImmune)
-        {
-            sr.color = Color.white;
-            yield return new WaitForSeconds(0.2f);
-            sr.color = baseColor;
-            yield return new WaitForSeconds(0.2f);
-        }
     }
 
     private void Update()
@@ -129,6 +117,8 @@ public class WalkController : MonoBehaviour
         CurrentSpeed = WalkSpeed;
         
         FinalMovement();
+
+        
     }
 
     private void OnEnable()
@@ -149,8 +139,7 @@ public class WalkController : MonoBehaviour
             isDashing = true;
             LastDashTime = Time.time;
             DashDir = CurrentDirection;
-            animator.SetTrigger("IsDash");
-            PlayCoroutine();
+            animator.SetTrigger("IsDashing");
         }
         lastButtonPress = Time.time;
     }
@@ -208,9 +197,14 @@ public class WalkController : MonoBehaviour
             Displacement = (Vector3)(CurrentDirection * CurrentSpeed * Time.fixedDeltaTime);
         }
 
-        animator.SetBool("IsRunning", (Displacement.magnitude > 0.1f));
+        animator.SetBool("IsRunning", (Displacement.magnitude > 0f));
         
         transform.position += Displacement;
+        if (CurrentDirection != Vector2.zero)
+        {
+            transform.rotation = Quaternion.Euler(0,0, -Vector2.SignedAngle(CurrentDirection, Vector2.right));
+            
+        }
     }
     
     /*private bool PositionInterpolation()
@@ -228,12 +222,6 @@ public class WalkController : MonoBehaviour
 
     public void PlayerLaunched(Vector2 dir, float speed)
     {
-        if (!sr)
-        {
-            sr = GetComponent<SpriteRenderer>();
-            baseColor = sr.color;
-        }
-
         animator.SetTrigger("IsAir");
         
         lastEjectTime = Time.time;
@@ -245,17 +233,6 @@ public class WalkController : MonoBehaviour
         CurrentDirection = dir;
         CurrentSpeed = speed;
 
-        PlayCoroutine();
-
     }
-
-    private void PlayCoroutine()
-    {
-        if (dmgCoroutine != null)
-        { 
-            StopCoroutine(dmgCoroutine);
-        }
-
-        dmgCoroutine = StartCoroutine(damageAnim());
-    }
+    
 }

@@ -53,6 +53,9 @@ public class Player : MonoBehaviour
     
     [SerializeField] private float blinkNumberAnim = 3;
 
+    [SerializeField] private GameObject HorseAndKnight;
+    [SerializeField] private GameObject Horse;
+
     [HideInInspector] public Vector3 startPos;
 
     [SerializeField] private WalkController walkController;
@@ -186,6 +189,10 @@ public class Player : MonoBehaviour
         {
             case (PlayerState.OnFoot):
             {
+                
+                Horse.SetActive(true);
+                HorseAndKnight.SetActive(false);
+                
                 CurrentState = PlayerState.OnFoot;
                 walkController.gameObject.SetActive(true);
                 walkController.transform.position = transform.position;
@@ -196,6 +203,10 @@ public class Player : MonoBehaviour
             }
             case (PlayerState.OnHorse):
             {
+                
+                Horse.SetActive(false);
+                HorseAndKnight.SetActive(true);
+                
                 CurrentState = PlayerState.OnHorse;
                     
                 walkController.enabled = false;
