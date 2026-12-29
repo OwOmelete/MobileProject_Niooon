@@ -11,10 +11,10 @@ public class Portal : MonoBehaviour
     [SerializeField] private CapsuleCollider2D Collider2D;
 
     public bool isActive;
+    
 
-    [SerializeField] private GameObject LittlePortalObj;
-    [SerializeField] private GameObject PortalObj;
-
+    [SerializeField] private Animator _animator;
+ 
     public float ClosedTime;
 
     public static event Action OnPortalDisappear;
@@ -28,7 +28,7 @@ public class Portal : MonoBehaviour
             return;
 
         isActive = false;
-        PortalObj.SetActive(false);
+        _animator.SetTrigger("T_Despawn");
         Collider2D.enabled = false;
         OnPortalDisappear?.Invoke();
 
@@ -39,31 +39,29 @@ public class Portal : MonoBehaviour
     {
         col.transform.position = transform.position;
         isActive = false;
-        PortalObj.SetActive(false);
+        _animator.SetTrigger("T_Despawn");
         Collider2D.enabled = false;
     }
 
     public void LightPortal()
     {
         isActive = true;
-        LittlePortalObj.SetActive(true);
+        _animator.SetTrigger("T_BeginSpawn");
         StartCoroutine(OpenPortalDelay());
     }
 
     IEnumerator OpenPortalDelay()
     {
         yield return new WaitForSeconds(ClosedTime);
-        LittlePortalObj.SetActive(false);
-        PortalObj.SetActive(true);
+        _animator.SetTrigger("T_Spawn");
         Collider2D.enabled = true;
     }
 
     public void ResetPortals()
     {
         isActive = false;
-        PortalObj.SetActive(false);
+        _animator.SetTrigger("T_Reset");
         Collider2D.enabled = false;
-        LittlePortalObj.SetActive(false);
     }
     
 }

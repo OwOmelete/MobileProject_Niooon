@@ -38,6 +38,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Button Accel;
     [SerializeField] private GameObject Arrow;
 
+    [SerializeField] private ParticleSystem canDashVfx;
+
+    [SerializeField] private Animator animator;
+
     [HideInInspector]
     public bool IsStuned;
     public float StunTime;
@@ -48,6 +52,8 @@ public class PlayerController : MonoBehaviour
     public float TimeForDashInput;
 
     private bool IsDashCD;
+    public bool canDash;
+
     [SerializeField] private float dashCd;
     private float lastTimeDash = -1000;
 
@@ -61,7 +67,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject leftWallSlide;
     [SerializeField] private GameObject rightWallSlide;
 
-    
+    [Header("Ice")] [SerializeField] private float iceRotationMult = 0.2f;
+    [Header("Ice")] [SerializeField] private float iceDecelerationMult = 0.15f;
+    [Header("Ice")] [SerializeField] private float iceAccelerationMult = 0.75f;
+
+    private bool isOnIce = false;
+
+    public static event Action OnDash;
     
     bool c = false;
     private bool isWallStick = false;
@@ -107,11 +119,17 @@ public class PlayerController : MonoBehaviour
 
     public void DashDetection()
     {
-        if (Time.time < lastButtonPress + TimeForDashInput && Time.time > lastTimeDash + dashCd && player.CurrentState == Player.PlayerState.OnHorse)
+        //canDash = Time.time < lastButtonPress + TimeForDashInput && Time.time > lastTimeDash + dashCd && player.CurrentState == Player.PlayerState.OnHorse;
+
+
+        if (canDash && player.CurrentState == Player.PlayerState.OnHorse && Time.time < lastButtonPress + TimeForDashInput)
         {
             lastTimeDash = Time.time;
+            canDash = false;
             IsDashing = true;
+            animator.SetTrigger("T_Dash");
             dashAnim.SetTrigger("Dash");
+            OnDash?.Invoke();
         }
         lastButtonPress = Time.time;
     }
@@ -133,6 +151,7 @@ public class PlayerController : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (player.IsDead) return;
         if (player.IsController)
         {
             if (player.gamepad.aButton.wasPressedThisFrame)
@@ -152,9 +171,36 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Ice"))
+        {
+            Debug.Log("ice");
+            isOnIce = true;
+        }
+    }
+
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Ice"))
+        {
+            isOnIce = false;
+        }
+    }
 
     private void FixedUpdate()
     {
+        if (player.IsDead) return;
+        if (canDash && !canDashVfx.isPlaying)
+        {
+            canDashVfx.Play();
+        }
+        else if(!canDash && canDashVfx.isPlaying)
+        {
+            canDashVfx.Stop();
+        }
+        
         if (!player.canMove)
         {
             return;
@@ -183,9 +229,18 @@ public class PlayerController : MonoBehaviour
                 IsStuned = false;
             }
         }
+        
         else if (!IsDashing)
         {
-            CurrentDirection = Vector2.Lerp(CurrentDirection, StickInputs, player.maxRotationSpeed * player.rotationCurve.Evaluate(maxSpeedPercent)).normalized;
+            if (isOnIce)
+            {
+                CurrentDirection = Vector2.Lerp(CurrentDirection, StickInputs, player.maxRotationSpeed * iceRotationMult * player.rotationCurve.Evaluate(maxSpeedPercent)).normalized;
+                
+            }
+            else
+            {
+                CurrentDirection = Vector2.Lerp(CurrentDirection, StickInputs, player.maxRotationSpeed * player.rotationCurve.Evaluate(maxSpeedPercent)).normalized;
+            }
         }
         else
         {
@@ -222,6 +277,8 @@ public class PlayerController : MonoBehaviour
         IsDashing = false;
 
         CurrentSpeed = 0;
+
+        canDash = false;
 
         //player.ResetPlayer();
     }
@@ -271,10 +328,18 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        float IceAcc = 1;
+        float IceDec = 1;
+        if (isOnIce)
+        {
+            IceAcc = iceAccelerationMult;
+            IceDec = iceDecelerationMult;
+        }
+        
 
         if (player.CurrentState == Player.PlayerState.OnFoot)
         {
-            CurrentSpeed -= player.maxDeceleration * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
+            CurrentSpeed -= player.maxDeceleration * IceDec * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
         }
         else if (IsDashing)
         {
@@ -283,28 +348,43 @@ public class PlayerController : MonoBehaviour
         }
         else if (StickInputs == Vector2.zero && (AutoMove))
         {
-            CurrentSpeed += player.acceleration * player.accelerationCurve.Evaluate(maxSpeedPercent) *
+            CurrentSpeed += player.acceleration * IceAcc * player.accelerationCurve.Evaluate(maxSpeedPercent) *
                             Time.fixedDeltaTime;
         }
         else if (isWallStick && AutoMove)
         {
-            CurrentSpeed += player.acceleration * player.accelerationCurve.Evaluate(maxSpeedPercent) *
+            CurrentSpeed += player.acceleration * IceAcc * player.accelerationCurve.Evaluate(maxSpeedPercent) *
                             Time.fixedDeltaTime;
         }
         else if (AutoMove)
         {
-            CurrentSpeed += (Vector2.Dot(StickInputs, CurrentDirection) - player.forwardThreshold) * player.acceleration * player.accelerationCurve.Evaluate(maxSpeedPercent) / ((player.forwardThreshold - 1) * -1) * Time.fixedDeltaTime;
+            CurrentSpeed += (Vector2.Dot(StickInputs, CurrentDirection) - player.forwardThreshold) * player.acceleration * IceAcc * player.accelerationCurve.Evaluate(maxSpeedPercent) / ((player.forwardThreshold - 1) * -1) * Time.fixedDeltaTime;
         }
         else 
         {
-            CurrentSpeed -= player.maxDeceleration * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
+            CurrentSpeed -= player.maxDeceleration * IceDec * player.decelerationCurve.Evaluate(maxSpeedPercent) * Time.fixedDeltaTime;
         }
+
+        if (player.CurrentState != Player.PlayerState.OnFoot)
+        {
+            if (CurrentSpeed > 0.1f)
+            {
+                animator.SetBool("IsRunning", true);
+            }
+            else
+            {
+                animator.SetBool("IsRunning", false);
+            }
+        }
+        
         CurrentSpeed = Mathf.Clamp(CurrentSpeed, 0, player.maxSpeed);
     }
 
 
     void HandleSlide()
     {
+        if (player.speedState == Player.Speed.stop) return; 
+        
         RaycastHit2D frontHit = Physics2D.Raycast(transform.position, (transform.up * 1.2f), 1.2f, collisionMask);
         
         RaycastHit2D leftHit = Physics2D.Raycast(transform.position - transform.up * 0.25f, (transform.up - transform.right * 0.8f), 0.6f, collisionMask);

@@ -113,13 +113,10 @@ public class CustoMenuManager : MonoBehaviour
         {
             case CustoState.Weapon:
                 return weaponGridLayout;
-                break;
             case CustoState.Color:
                 return colorGridLayout;
-                break;
             case CustoState.Trail:
                 return trailGridLayout;
-                break;
             case CustoState.Ready:
                 break;
             default:
@@ -154,13 +151,10 @@ public class CustoMenuManager : MonoBehaviour
         {
             case CustoState.Weapon:
                 return currentWeaponSelect;
-                break;
             case CustoState.Color:
                 return currentColorSelect;
-                break;
             case CustoState.Trail:
                 return currentTrailSelect;
-                break;
             case CustoState.Ready:
                 break;
             default:
@@ -176,13 +170,10 @@ public class CustoMenuManager : MonoBehaviour
         {
             case CustoState.Weapon:
                 return weaponButtons;
-                break;
             case CustoState.Color:
                 return colorButtons;
-                break;
             case CustoState.Trail:
                 return trailButtons;
-                break;
             case CustoState.Ready:
                 break;
             default:

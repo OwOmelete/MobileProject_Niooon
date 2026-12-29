@@ -31,6 +31,8 @@ public class Player : MonoBehaviour
     [HideInInspector] public float maxDeceleration;
     [HideInInspector] public AnimationCurve decelerationCurve;
 
+    [HideInInspector] public bool IsDead;
+
     [HideInInspector] public Vector2 hitDirection;
     [HideInInspector] public float hitSpeed;
 
@@ -43,8 +45,16 @@ public class Player : MonoBehaviour
     [HideInInspector] public bool isImmune;
 
     [SerializeField] private WeaponData weaponData;
+    [SerializeField] private WeaponData weaponDataSmall;
 
+    private bool isSmall;
+
+    [SerializeField] private float smallScaleDivider;
+    
     [SerializeField] private float blinkNumberAnim = 3;
+
+    [SerializeField] private GameObject HorseAndKnight;
+    [SerializeField] private GameObject Horse;
 
     [HideInInspector] public Vector3 startPos;
 
@@ -105,10 +115,12 @@ public class Player : MonoBehaviour
 
         if (n == 2)
         {
+            isImmune = true;
             walkController.gameObject.SetActive(false);
             OnDeath?.Invoke(ID);
             
             KillVfx.SetTrigger("Kill");
+            IsDead = true;
             //gameObject.SetActive(false);
         }
         
@@ -122,6 +134,7 @@ public class Player : MonoBehaviour
             else if (CurrentState == PlayerState.OnFoot)
             {
                 walkController.gameObject.SetActive(false);
+                IsDead = true;
                 OnDeath?.Invoke(ID);
                 gameObject.SetActive(false);
             }
@@ -142,6 +155,33 @@ public class Player : MonoBehaviour
     {
         SwitchState(PlayerState.OnHorse);
     }
+
+    public void ToSmall()
+    {
+        if (!isSmall)
+        {
+            transform.localScale /= smallScaleDivider;
+            walkController.transform.localScale /= smallScaleDivider;
+            
+            GetWeaponStats(weaponDataSmall);
+            isSmall = true;
+        }
+    }
+
+    public void ToBig()
+    {
+        if (isSmall)
+        {
+            transform.localScale *= smallScaleDivider;
+            walkController.transform.localScale *= smallScaleDivider;
+            
+            GetWeaponStats(weaponData);
+
+            isSmall = false;
+
+        }
+    }
+    
     
     private void SwitchState(PlayerState state)
     {
@@ -149,6 +189,10 @@ public class Player : MonoBehaviour
         {
             case (PlayerState.OnFoot):
             {
+                
+                Horse.SetActive(true);
+                HorseAndKnight.SetActive(false);
+                
                 CurrentState = PlayerState.OnFoot;
                 walkController.gameObject.SetActive(true);
                 walkController.transform.position = transform.position;
@@ -159,6 +203,10 @@ public class Player : MonoBehaviour
             }
             case (PlayerState.OnHorse):
             {
+                
+                Horse.SetActive(false);
+                HorseAndKnight.SetActive(true);
+                
                 CurrentState = PlayerState.OnHorse;
                     
                 walkController.enabled = false;
@@ -174,11 +222,13 @@ public class Player : MonoBehaviour
     public void ResetPlayer()
     {
         HitVisu.SetActive(false);
+        
         hp = maxHp;
         transform.position = startPos;
         isImmune = false;
         SwitchState(PlayerState.OnHorse);
         UpdateHpDisplay();
+        IsDead = false;
     }
 
     private void UpdateHpDisplay()

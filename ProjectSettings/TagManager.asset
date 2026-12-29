@@ -9,6 +9,8 @@ TagManager:
   - Hitbox
   - Hurtbox
   - OnFoot
+  - Pickup
+  - Ice
   layers:
   - Default
   - TransparentFX
