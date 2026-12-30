@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,6 +24,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject Map;
     [SerializeField] private GameObject Confettis;
     
+    [SerializeField] private Animator MenuTransitionAnimator;
     
     public static GameManager INSTANCE;
 
@@ -96,28 +98,63 @@ public class GameManager : MonoBehaviour
         currentState = newState;
     }
 
+    IEnumerator Transition(Action func)
+    {
+        MenuTransitionAnimator.SetTrigger("In");
+        
+        Debug.Log((MenuTransitionAnimator.GetCurrentAnimatorStateInfo(0).length));
+        yield return new WaitForSeconds(MenuTransitionAnimator.GetCurrentAnimatorStateInfo(0).length);
+        
+        func?.Invoke();
+        
+        MenuTransitionAnimator.SetTrigger("Out");
+    }
+    
+    
+    
+    
     public void MainToPrep()
     {
-        SwitchGameState(GameState.PreparingGame);
-        menuManager.MainToPrep();
+        StartCoroutine(Transition(MainToPrepSetup));
     }
 
     public void PrepToGame()
     {
-        SwitchGameState(GameState.InGame);
-        menuManager.PrepToGame();
+        StartCoroutine(Transition(PrepToGameSetup));
     }
     
     public void MainToGame()
     {
-        SwitchGameState(GameManager.GameState.InGame);
-        menuManager.MainToGame();
+        StartCoroutine(Transition(MainToGameSetup));
     }
 
     public void GameToMain()
     {
+        StartCoroutine(Transition(GameToMainSetup));
+    }
+    
+    public void MainToPrepSetup()
+    {
+        SwitchGameState(GameState.PreparingGame);
+        menuManager.MainToPrepSetup();
+    }
+
+    public void PrepToGameSetup()
+    {
+        SwitchGameState(GameState.InGame);
+        menuManager.PrepToGameSetup();
+    }
+    
+    public void MainToGameSetup()
+    {
+        SwitchGameState(GameManager.GameState.InGame);
+        menuManager.MainToGameSetup();
+    }
+
+    public void GameToMainSetup()
+    {
         SwitchGameState(GameManager.GameState.MainMenu);
-        menuManager.GameToMain();
+        menuManager.GameToMainSetup();
     }
     
     

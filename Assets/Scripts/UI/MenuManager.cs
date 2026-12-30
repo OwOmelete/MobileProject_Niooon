@@ -22,6 +22,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Animator RoundTransitionBackground;
     [SerializeField] private Animator RoundTransitionText;
 
+
     private Button[] buttonsP1;
     private Button[] buttonsP2;
 
@@ -58,6 +59,8 @@ public class MenuManager : MonoBehaviour
         CustoMenuManager.Ready -= Ready;
         CustoMenuManager.UnReady -= Unready;
     }
+    
+    
 
     private void Start()
     {
@@ -82,14 +85,14 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    public void MainToGame()
+    public void MainToGameSetup()
     {
         MainMenuUI.SetActive(false);
 
         StartCoroutine(RoundTransition());
     }
-
-    public void MainToPrep()
+    
+    public void MainToPrepSetup()
     {
         
         readycount = 0;
@@ -106,8 +109,8 @@ public class MenuManager : MonoBehaviour
         CustoPlayer2.ResetMenu();
         
     }
-
-    public void PrepToGame()
+    
+    public void PrepToGameSetup()
     {
         
         CustoPrevisuPlayer1.SetActive(false);
@@ -120,7 +123,7 @@ public class MenuManager : MonoBehaviour
         StartCoroutine(RoundTransition());
     }
     
-    public void GameToMain()
+    public void GameToMainSetup()
     {
         InGameUI.SetActive(false);
         MainMenuUI.SetActive(true);
